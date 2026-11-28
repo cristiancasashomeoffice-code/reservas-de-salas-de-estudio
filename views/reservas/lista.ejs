@@ -1,0 +1,44 @@
+<section>
+  <h2><%= seccion %></h2>
+  <p>Reservas registradas en esta sesión del servidor.</p>
+
+  <% if (reservas.length === 0) { %>
+    <div class="estado-vacio" role="status">
+      <p>No hay reservas todavía.</p>
+      <a href="/reservas/nueva">Crear la primera reserva</a>
+    </div>
+  <% } else { %>
+    <p class="cantidad">Total: <%= reservas.length %> reserva(s).</p>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Estudiante</th>
+          <th scope="col">Sala</th>
+          <th scope="col">Fecha</th>
+          <th scope="col">Turno</th>
+          <th scope="col">Personas</th>
+          <th scope="col">Detalle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% reservas.forEach(function (reserva) { %>
+          <tr>
+            <td>#<%= reserva.id %></td>
+            <td><%= reserva.estudiante %></td>
+            <td><%= reserva.sala %></td>
+            <td><%= reserva.fecha %></td>
+            <td><%= reserva.turno %></td>
+            <td><%= reserva.personas %></td>
+            <td><a href="/reservas/<%= reserva.id %>">Ver detalle</a></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <div class="acciones">
+    <a class="boton" href="/reservas/nueva">Nueva reserva</a>
+    <a class="boton boton-secundario" href="/">Volver al inicio</a>
+  </div>
+</section>

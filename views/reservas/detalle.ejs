@@ -1,0 +1,31 @@
+<section class="tarjeta">
+  <h2><%= seccion %> · Detalle de la reserva #<%= reserva.id %></h2>
+
+  <dl class="detalle">
+    <dt>Identificador</dt>
+    <dd><%= reserva.id %></dd>
+
+    <dt>Estudiante</dt>
+    <dd><%= reserva.estudiante %></dd>
+
+    <dt>Email</dt>
+    <dd><%= reserva.email %></dd>
+
+    <dt>Sala</dt>
+    <dd><%= reserva.sala %></dd>
+
+    <dt>Fecha</dt>
+    <dd><%= reserva.fecha %></dd>
+
+    <dt>Turno</dt>
+    <dd><%= reserva.turno %></dd>
+
+    <dt>Personas</dt>
+    <dd><%= reserva.personas %></dd>
+  </dl>
+
+  <div class="acciones">
+    <a class="boton" href="/reservas">Volver al listado</a>
+    <a class="boton boton-secundario" href="/reservas/nueva">Hacer otra reserva</a>
+  </div>
+</section>

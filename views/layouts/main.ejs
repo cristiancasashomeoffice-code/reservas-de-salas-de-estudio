@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= titulo %> · Reservas de salas</title>
+    <link rel="stylesheet" href="/css/estilos.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <h1>Reservas de salas de estudio</h1>
+      <p class="bajada">Consultá disponibilidad y reservá un turno temporalmente.</p>
+    </header>
+
+    <nav class="navegacion" aria-label="Navegación principal">
+      <a href="/">Inicio</a>
+      <a href="/estado">Estado</a>
+      <a href="/reservas">Listado de reservas</a>
+      <a href="/reservas/nueva">Nueva reserva</a>
+    </nav>
+
+    <main class="contenido">
+      <%- body %>
+    </main>
+
+    <footer class="pie">
+      <p>
+        Solicitud <strong><%= solicitudId %></strong>
+        <% if (typeof seccion !== 'undefined' && seccion) { %>
+          · <%= seccion %>
+        <% } %>
+        · Servicio <%= typeof servicio !== 'undefined' ? servicio : 'activo' %>
+      </p>
+    </footer>
+  </body>
+</html>
